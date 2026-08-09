@@ -5,6 +5,47 @@
     <title>NextOS - by nextile </title>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        /* Fullscreen dark macOS boot screen */
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999999;
+    transition: opacity 0.8s ease-out;
+}
+
+/* Lucide Apple Icon styling */
+.boot-logo {
+    color: #ffffff;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 50px;
+}
+
+/* macOS Boot Progress Bar track */
+.boot-bar-track {
+    width: 200px;
+    height: 5px;
+    background-color: #333333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Progress indicator filling up */
+.boot-bar-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
         :root { 
             --bg: url('https://cdn.discordapp.com/attachments/1490821953358135490/1493679242230104235/NextOS_wallpaper.png?ex=69dfd8b2&is=69de8732&hm=5e463232114b4fab3c4d65a07420822a271d5d3a5d1998f8472862886a915221&'); 
             --brightness: 1; 
@@ -256,6 +297,15 @@
     </style>
 </head>
 <body onclick="closeAllMenus(); closeContextMenu();">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div id="boot-screen">
+    <i data-lucide="apple" class="boot-logo"></i>
+    
+    <div class="boot-bar-track">
+        <div id="boot-fill" class="boot-bar-fill"></div>
+    </div>
+</div>
 
 <div id="lock-screen">
     <div class="lock-blur"></div>
@@ -379,6 +429,38 @@
 </div>
 
 <script>
+    document.addEventListener("DOMContentLoaded", () => {
+    // Render Lucide Icons
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+
+    const fillBar = document.getElementById('boot-fill');
+    const bootScreen = document.getElementById('boot-screen');
+    let progress = 0;
+
+    // Simulate realistic macOS boot bar progress
+    const bootInterval = setInterval(() => {
+        // Random incremental fills for a realistic loading feel
+        progress += Math.floor(Math.random() * 12) + 3;
+
+        if (progress >= 100) {
+            progress = 100;
+            fillBar.style.width = progress + '%';
+            clearInterval(bootInterval);
+
+            // Fade out the boot screen and hide it when finished
+            setTimeout(() => {
+                bootScreen.style.opacity = '0';
+                setTimeout(() => {
+                    bootScreen.style.display = 'none';
+                }, 800); // Wait for fade transition to finish
+            }, 400);
+        } else {
+            fillBar.style.width = progress + '%';
+        }
+    }, 150); // Speed of boot bar updates (lower = faster boot)
+});
     const os = document.getElementById('os'), lock = document.getElementById('lock-screen');
     let zIndex = 1000, wins = {}, viewDate = new Date(), calcVal = "";
     let folderCount = 0, selectedFolderId = null, selectedDockApp = null;

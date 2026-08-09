@@ -130,7 +130,7 @@
         #lock-screen.unlocked { transform: translateY(-100%); }
         .lock-blur { position: absolute; inset: 0; background: rgba(0,0,0,0.55); z-index: -1; }
         #lock-time { font-size: 100px; color: white; font-weight: 200; }
-        
+
         #pass-box { 
             margin-top: 20px; 
             background: rgba(255,255,255,0.2); 
@@ -158,7 +158,7 @@
         /* MENUBAR */
         #menubar { position: absolute; top: 0; width: 100%; height: 28px; background: rgba(20, 20, 25, 0.40); display: flex; align-items: center; padding: 0 15px; z-index: 10000; border-bottom: 0.5px solid rgba(255, 255, 255, 0.1); color: white; font-size: 13px; }
         .apple-logo { cursor: pointer; display: flex; align-items: center; padding: 0 10px; margin-left: -10px; height: 100%; position: relative; }
-        
+
         .dropdown { position: absolute; top: 28px; left: 0; width: 180px; background: rgba(35, 35, 40, 0.98); border-radius: 6px; border: 0.5px solid rgba(255,255,255,0.1); padding: 5px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 10001; }
         .dropdown.active { display: block; }
         .drop-item { padding: 5px 12px; border-radius: 4px; font-size: 13px; color: white; cursor: pointer; }
@@ -167,7 +167,7 @@
         .m-menu-wrapper { position: relative; display: inline-block; }
         .gemini-btn { display: flex; align-items: center; cursor: pointer; padding: 2px 6px; border-radius: 4px; transition: background 0.2s; }
         .gemini-btn:hover { background: rgba(255,255,255,0.15); }
-        
+
         .m-item { margin-left: 10px; opacity: 0.9; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
         .m-item:hover { background: rgba(255,255,255,0.15); opacity: 1; }
         .m-bold { font-weight: 700; margin-left: 10px; cursor: pointer; }
@@ -190,7 +190,7 @@
         .win.fullscreen { width: 100vw !important; height: calc(100vh - 28px) !important; top: 28px !important; left: 0 !important; border-radius: 0; }
         #os:has(.win.fullscreen) #dock-container {display: none !important;}
         .win-bar { height: 38px; display: flex; align-items: center; padding: 0 12px; cursor: move; background: rgba(255, 255, 255, 0.05); }
-        
+
         .win-title {
             margin: auto;
             font-size: 12px;
@@ -294,84 +294,6 @@
         body.light-mode .dk:hover {
             background: rgba(0,0,0,0.18);
         }
-        /* Black Shutdown Screen */
-#shutdown-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #000000;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999999;
-    opacity: 0;
-    transition: opacity 0.8s ease-in-out;
-}
-
-/* Power Button on Shutdown Screen */
-.power-btn {
-    background: none;
-    border: 2px solid #333333;
-    color: #666666;
-    border-radius: 50%;
-    width: 70px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.power-btn:hover {
-    border-color: #ffffff;
-    color: #ffffff;
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-}
-
-/* Dropdown Menu Styling */
-.apple-dropdown {
-    position: absolute;
-    top: 30px;
-    left: 10px;
-    background: rgba(30, 30, 30, 0.85);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
-    padding: 5px;
-    display: none;
-    flex-direction: column;
-    width: 160px;
-    z-index: 99999;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
-
-.apple-dropdown button {
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    text-align: left;
-    padding: 6px 12px;
-    font-size: 13px;
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.apple-dropdown button:hover {
-    background: #007aff;
-}
-
-.apple-dropdown .menu-divider {
-    height: 1px;
-    background: rgba(255, 255, 255, 0.15);
-    margin: 4px 0;
-}
     </style>
 </head>
 <body onclick="closeAllMenus(); closeContextMenu();">
@@ -384,23 +306,7 @@
         <div id="boot-fill" class="boot-bar-fill"></div>
     </div>
 </div>
-<div style="position: relative;">
-    <button onclick="toggleAppleMenu(event)" style="background:none; border:none; color:white; cursor:pointer;">
-        <i data-lucide="apple"></i>
-    </button>
-    
-    <div id="apple-menu" class="apple-dropdown">
-        <button onclick="lockScreen()"><i data-lucide="lock" style="width:14px;"></i> Lock Screen</button>
-        <div class="menu-divider"></div>
-        <button onclick="shutDown()"><i data-lucide="power" style="width:14px;"></i> Shut Down...</button>
-    </div>
-</div>
 
-<div id="shutdown-screen">
-    <button class="power-btn" onclick="bootUp()">
-        <i data-lucide="power" style="width: 32px; height: 32px;"></i>
-    </button>
-</div>
 <div id="lock-screen">
     <div class="lock-blur"></div>
     <div id="lock-time">00:00 AM</div>
@@ -523,70 +429,6 @@
 </div>
 
 <script>
-    // Toggle Apple Dropdown
-function toggleAppleMenu(e) {
-    e.stopPropagation();
-    const menu = document.getElementById('apple-menu');
-    menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-}
-
-// Close menu on outside click
-document.addEventListener('click', () => {
-    const menu = document.getElementById('apple-menu');
-    if (menu) menu.style.display = 'none';
-});
-
-// Shut Down Function (Fade to Black)
-function shutDown() {
-    const shutdownScreen = document.getElementById('shutdown-screen');
-    shutdownScreen.style.display = 'flex';
-    
-    setTimeout(() => {
-        shutdownScreen.style.opacity = '1';
-    }, 10);
-}
-
-// Boot Up Function (Fade out to Boot Loader)
-function bootUp() {
-    const shutdownScreen = document.getElementById('shutdown-screen');
-    const bootScreen = document.getElementById('boot-screen');
-    const fillBar = document.getElementById('boot-fill');
-
-    // 1. Fade out shutdown screen
-    shutdownScreen.style.opacity = '0';
-    
-    setTimeout(() => {
-        shutdownScreen.style.display = 'none';
-        
-        // 2. Reset boot bar progress & show boot screen
-        fillBar.style.width = '0%';
-        bootScreen.style.display = 'flex';
-        bootScreen.style.opacity = '1';
-
-        // 3. Run boot bar loading progress
-        let progress = 0;
-        const bootInterval = setInterval(() => {
-            progress += Math.floor(Math.random() * 12) + 3;
-
-            if (progress >= 100) {
-                progress = 100;
-                fillBar.style.width = '100%';
-                clearInterval(bootInterval);
-
-                // 4. Fade boot screen out back to NextOS desktop
-                setTimeout(() => {
-                    bootScreen.style.opacity = '0';
-                    setTimeout(() => {
-                        bootScreen.style.display = 'none';
-                    }, 800);
-                }, 400);
-            } else {
-                fillBar.style.width = progress + '%';
-            }
-        }, 150);
-        
-    }, 800); // Waits for black screen fade to complete
-}
     document.addEventListener("DOMContentLoaded", () => {
     // Render Lucide Icons
     if (typeof lucide !== 'undefined') {
@@ -843,7 +685,7 @@ function bootUp() {
 
         if (container) {
             let files = finderData[tab] ? [...finderData[tab]] : [];
-            
+
             if (tab === 'desktop') {
                 desktopCreatedFolders.forEach(df => {
                     files.push({
@@ -890,7 +732,7 @@ function bootUp() {
         selectedDockApp = appId;
         const menu = document.getElementById('dock-context-menu');
         const emptyTrashBtn = document.getElementById('dock-empty-trash-btn');
-        
+
         if (appId === 'trash') {
             emptyTrashBtn.style.display = 'block';
         } else {
@@ -952,7 +794,7 @@ function bootUp() {
 
         desktop.appendChild(folderEl);
         desktopCreatedFolders.push({ id: folderId, name: defaultName, isZip: isZip });
-        
+
         if (activeFinderTab === 'desktop') switchFinderTab('desktop');
         lucide.createIcons();
     }
@@ -1027,16 +869,16 @@ function bootUp() {
         if(e.button !== 0) return;
         const targetWin = wins[id];
         if(!targetWin || targetWin.classList.contains('fullscreen')) return; 
-        
+
         activeDragItem = targetWin; 
         activeDragType = 'window';
         document.body.classList.add('dragging');
         activeDragItem.style.zIndex = ++zIndex; 
-        
+
         const rect = activeDragItem.getBoundingClientRect();
         dragOffsetX = e.clientX - rect.left; 
         dragOffsetY = e.clientY - rect.top; 
-        
+
         if (apps[id]) {
             document.getElementById('active-app-name').innerText = apps[id].title; 
         }
@@ -1077,13 +919,13 @@ function bootUp() {
         if (activeDragType === 'window') {
             let newLeft = e.clientX - dragOffsetX;
             let newTop = e.clientY - dragOffsetY;
-            
+
             const maxLeft = window.innerWidth - 50;
             const maxTop = window.innerHeight - 50;
-            
+
             newLeft = Math.max(0, Math.min(newLeft, maxLeft));
             newTop = Math.max(28, Math.min(newTop, maxTop));
-            
+
             activeDragItem.style.left = newLeft + 'px';
             activeDragItem.style.top = newTop + 'px';
         } 
@@ -1437,7 +1279,7 @@ function bootUp() {
         const canvas = document.getElementById('paint-canvas');
         if(!canvas) return;
         const ctx = canvas.getContext('2d');
-        
+
         const rect = canvas.getBoundingClientRect();
         let tempCanvas = null;
         if (canvas.width > 0 && canvas.height > 0) {
@@ -1469,7 +1311,7 @@ function bootUp() {
         function draw(e) {
             if(!painting) return;
             const currentRect = canvas.getBoundingClientRect();
-            
+
             const scaleX = canvas.width / currentRect.width;
             const scaleY = canvas.height / currentRect.height;
 
@@ -1607,7 +1449,7 @@ function bootUp() {
         os.style.display = 'block'; 
         document.getElementById('pass-box').innerText = '';
     }
-    
+
     function lockOS() { lock.classList.remove('unlocked'); closeAllMenus(); }
     function toggleMenu(id) { closeAllMenus(); document.getElementById(id).classList.toggle('active'); }
     function closeAllMenus() { document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active')); }
@@ -1638,7 +1480,7 @@ function bootUp() {
         w.style.left = '100px'; w.style.top = '100px'; w.style.zIndex = ++zIndex;
         w.innerHTML = `<div class="win-bar" onmousedown="sD(event,'${id}')"><div class="traffic-lights"><button class="tb tb-close" onclick="cA('${id}')"></button><button class="tb tb-min" onclick="minA('${id}')"></button><button class="tb tb-max" onclick="tF('${id}')"></button></div><span class="win-title">${a.title}</span></div><div class="win-content">${a.content()}</div>`;
         os.appendChild(w); wins[id] = w;
-        
+
         if(id === 'calendar') rC();
         if(id === 'paint') setTimeout(initPaint, 50);
         if(id === 'finder') switchFinderTab(activeFinderTab);
@@ -1654,17 +1496,17 @@ function bootUp() {
         const monthDays = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
         const startDay = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay();
         const isCurrentMonth = viewDate.getMonth() === today.getMonth() && viewDate.getFullYear() === today.getFullYear();
-        
+
         const weekdays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
         let dayHeadersHtml = weekdays.map(day => `<div style="font-weight:bold; opacity:0.6; font-size:12px; padding:6px 0;">${day}</div>`).join('');
-        
+
         let gridHtml = '';
         for(let i=0; i<startDay; i++) gridHtml += `<div></div>`;
         for(let i=1; i<=monthDays; i++) {
             const blue = (isCurrentMonth && i === today.getDate()) ? 'background:#007aff; color:white; border-radius:50%; font-weight:bold;' : '';
             gridHtml += `<div style="padding:8px; ${blue}">${i}</div>`;
         }
-        
+
         root.innerHTML = `
             <div style="display:flex; justify-space-between; align-items:center; padding:15px; background:rgba(0,0,0,0.1);">
                 <button onclick="cD(-1)" style="background:none; border:none; color:inherit; cursor:pointer;"><i data-lucide="chevron-left"></i></button>
@@ -1690,21 +1532,21 @@ function bootUp() {
         else calcVal += b; 
         d.innerText = calcVal || "0"; 
     };
-    
+
     window.tF = (id) => {
         const w = wins[id];
         if (!w) return;
         const isFullscreen = w.classList.toggle('fullscreen');
-        
+
         if (!isFullscreen) {
             let l = parseInt(w.style.left) || 100;
             let t = parseInt(w.style.top) || 100;
-            
+
             if (l < 10) l = 50;
             if (t < 35) t = 50;
             if (l > window.innerWidth - 100) l = window.innerWidth - 300;
             if (t > window.innerHeight - 100) t = window.innerHeight - 300;
-            
+
             w.style.left = l + 'px';
             w.style.top = t + 'px';
         }
@@ -1728,12 +1570,12 @@ function bootUp() {
         const dateOptions = { weekday: 'short', month: 'short', day: 'numeric' };
         const tStr = now.toLocaleTimeString([], timeOptions);
         const dStr = now.toLocaleDateString([], dateOptions);
-        
+
         document.getElementById('clock').innerText = tStr;
         document.getElementById('lock-time').innerText = tStr;
         document.getElementById('menubar-date').innerText = dStr;
     }, 1000);
-    
+
     window.onload = () => lucide.createIcons();
   function launchPositivitySpam() {
     const compliments = [
@@ -1764,7 +1606,7 @@ function bootUp() {
             const popupId = 'hype-' + Date.now() + '-' + i;
             const text = compliments[Math.floor(Math.random() * compliments.length)];
             const color = colors[Math.floor(Math.random() * colors.length)];
-            
+
             const randomLeft = Math.floor(Math.random() * (window.screen.availWidth - 280));
             const randomTop = Math.floor(Math.random() * (window.screen.availHeight - 200));
             const randomRotate = Math.floor(Math.random() * 30) - 15;

@@ -5,6 +5,84 @@
     <title>NextOS - by nextile </title>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        /* Black Shutdown Screen */
+#shutdown-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999999;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+/* Power Button on Shutdown Screen */
+.power-btn {
+    background: none;
+    border: 2px solid #333333;
+    color: #666666;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.power-btn:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Dropdown Menu Styling */
+.apple-dropdown {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 5px;
+    display: none;
+    flex-direction: column;
+    width: 160px;
+    z-index: 99999;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.apple-dropdown button {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.apple-dropdown button:hover {
+    background: #007aff;
+}
+
+.apple-dropdown .menu-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 4px 0;
+}
         /* Fullscreen dark macOS boot screen */
 #boot-screen {
     position: fixed;
@@ -298,6 +376,11 @@
 </head>
 <body onclick="closeAllMenus(); closeContextMenu();">
 <script src="https://unpkg.com/lucide@latest"></script>
+    <div id="shutdown-screen">
+    <button class="power-btn" onclick="bootUp()">
+        <i data-lucide="power" style="width: 32px; height: 32px;"></i>
+    </button>
+</div>
 
 <div id="boot-screen">
     <i data-lucide="apple" class="boot-logo"></i>
@@ -1532,6 +1615,76 @@
         else calcVal += b; 
         d.innerText = calcVal || "0"; 
     };
+    // Toggle Apple Dropdown
+function toggleAppleMenu(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('apple-menu');
+    if (menu) {
+        menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', () => {
+    const menu = document.getElementById('apple-menu');
+    if (menu) menu.style.display = 'none';
+});
+
+// Shut Down Function (Fade to Black)
+function shutDown() {
+    const shutdownScreen = document.getElementById('shutdown-screen');
+    shutdownScreen.style.display = 'flex';
+    
+    setTimeout(() => {
+        shutdownScreen.style.opacity = '1';
+    }, 10);
+}
+
+// Boot Up Function (Fade out to Boot Screen)
+function bootUp() {
+    const shutdownScreen = document.getElementById('shutdown-screen');
+    const bootScreen = document.getElementById('boot-screen');
+    const fillBar = document.getElementById('boot-fill');
+
+    // 1. Fade out shutdown screen
+    shutdownScreen.style.opacity = '0';
+    
+    setTimeout(() => {
+        shutdownScreen.style.display = 'none';
+        
+        // 2. Reset boot bar progress & show boot screen
+        if (fillBar) fillBar.style.width = '0%';
+        if (bootScreen) {
+            bootScreen.style.display = 'flex';
+            bootScreen.style.opacity = '1';
+        }
+
+        // 3. Run boot bar loading progress
+        let progress = 0;
+        const bootInterval = setInterval(() => {
+            progress += Math.floor(Math.random() * 12) + 3;
+
+            if (progress >= 100) {
+                progress = 100;
+                if (fillBar) fillBar.style.width = '100%';
+                clearInterval(bootInterval);
+
+                // 4. Fade boot screen out back to NextOS desktop
+                setTimeout(() => {
+                    if (bootScreen) {
+                        bootScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            bootScreen.style.display = 'none';
+                        }, 800);
+                    }
+                }, 400);
+            } else {
+                if (fillBar) fillBar.style.width = progress + '%';
+            }
+        }, 150);
+        
+    }, 800);
+}
 
     window.tF = (id) => {
         const w = wins[id];

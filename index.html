@@ -422,15 +422,14 @@
     </div>
 
     <div id="menubar">
-        <div id="menubar">
     <div class="m-menu-wrapper">
         <div class="apple-logo" onclick="event.stopPropagation(); toggleMenu('apple-dropdown')">
             <i data-lucide="apple" style="width:16px;"></i>
         </div>
-        
         <div class="dropdown" id="apple-dropdown">
             <div class="drop-item" onclick="lockOS()">Lock Screen</div>
             <div class="drop-item" onclick="openApp('settings')">System Settings...</div>
+            
             <div class="drop-item" onclick="shutDown()">Shut Down...</div>
         </div>
     </div>
@@ -1639,33 +1638,30 @@ document.addEventListener('click', () => {
 // Shut Down Function (Fade to Black)
 function shutDown() {
     const shutdownScreen = document.getElementById('shutdown-screen');
-    shutdownScreen.style.display = 'flex';
+    if (!shutdownScreen) return;
     
+    shutdownScreen.style.display = 'flex';
     setTimeout(() => {
         shutdownScreen.style.opacity = '1';
     }, 10);
 }
 
-// Boot Up Function (Fade out to Boot Screen)
 function bootUp() {
     const shutdownScreen = document.getElementById('shutdown-screen');
     const bootScreen = document.getElementById('boot-screen');
     const fillBar = document.getElementById('boot-fill');
 
-    // 1. Fade out shutdown screen
-    shutdownScreen.style.opacity = '0';
+    if (shutdownScreen) shutdownScreen.style.opacity = '0';
     
     setTimeout(() => {
-        shutdownScreen.style.display = 'none';
+        if (shutdownScreen) shutdownScreen.style.display = 'none';
         
-        // 2. Reset boot bar progress & show boot screen
         if (fillBar) fillBar.style.width = '0%';
         if (bootScreen) {
             bootScreen.style.display = 'flex';
             bootScreen.style.opacity = '1';
         }
 
-        // 3. Run boot bar loading progress
         let progress = 0;
         const bootInterval = setInterval(() => {
             progress += Math.floor(Math.random() * 12) + 3;
@@ -1675,7 +1671,6 @@ function bootUp() {
                 if (fillBar) fillBar.style.width = '100%';
                 clearInterval(bootInterval);
 
-                // 4. Fade boot screen out back to NextOS desktop
                 setTimeout(() => {
                     if (bootScreen) {
                         bootScreen.style.opacity = '0';

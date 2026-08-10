@@ -422,18 +422,18 @@
     </div>
 
     <div id="menubar">
-        <div class="m-menu-wrapper">
-            <div class="apple-logo" onclick="event.stopPropagation(); toggleMenu('apple-dropdown')"><i data-lucide="apple" style="width:16px;"></i></div>
-            <div class="dropdown" id="apple-dropdown">
-                <div class="drop-item" onclick="lockOS()">Lock Screen</div>
-                <div class="drop-item" onclick="openApp('settings')">System Settings...</div>
-            </div>
+        <div id="menubar">
+    <div class="m-menu-wrapper">
+        <div class="apple-logo" onclick="event.stopPropagation(); toggleMenu('apple-dropdown')">
+            <i data-lucide="apple" style="width:16px;"></i>
         </div>
+        
         <div class="dropdown" id="apple-dropdown">
-    <div class="drop-item" onclick="lockOS()">Lock Screen</div>
-    <div class="drop-item" onclick="openApp('settings')">System Settings...</div>
-    
-    <div class="drop-item" onclick="shutDown()">Shut Down...</div>
+            <div class="drop-item" onclick="lockOS()">Lock Screen</div>
+            <div class="drop-item" onclick="openApp('settings')">System Settings...</div>
+            <div class="drop-item" onclick="shutDown()">Shut Down...</div>
+        </div>
+    </div>
 </div>
 
         <div class="gemini-btn" title="Open Assistant" onclick="openApp('assistant')">

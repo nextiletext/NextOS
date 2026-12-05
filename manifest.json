@@ -13,5 +13,25 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "description": "Web-based operating system",
+  "id": "Nextile.NextOS",
+  "lang": "en",
+  "display_override": [
+    "browser",
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "categories": [
+    "design",
+    "developer",
+    "developer tools",
+    "development",
+    "entertainment",
+    "network",
+    "personalization",
+    "photo &amp; video",
+    "productivity",
+    "social"
   ]
 }
